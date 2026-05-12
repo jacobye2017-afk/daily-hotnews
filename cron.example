@@ -1,0 +1,16 @@
+# daily-hotnews crontab — copy into `crontab -e`
+#
+# Set env vars below or in your shell rc. Webhook + API key can also live
+# in ~/.openclaw/openclaw.json under the "env" block.
+
+FEISHU_WEBHOOK_URL=https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxxxxxxxx
+MINIMAX_API_KEY=eyJxxxxxxxxxxxxxxxxxxxx
+
+# Daily 09:00 trending push to Feishu group
+0 9 * * * bash /PATH/TO/daily-hotnews/scripts/run.sh "热榜" >> /tmp/hotnews.log 2>&1
+
+# Optional: AI direction at 13:00
+# 0 13 * * * bash /PATH/TO/daily-hotnews/scripts/run.sh "AI 选题" >> /tmp/hotnews.log 2>&1
+
+# Optional: US news at 17:00
+# 0 17 * * * bash /PATH/TO/daily-hotnews/scripts/run.sh "美国新闻 top 10" >> /tmp/hotnews.log 2>&1
